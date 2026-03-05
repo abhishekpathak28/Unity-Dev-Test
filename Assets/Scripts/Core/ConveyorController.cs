@@ -1,19 +1,17 @@
 using System.Collections.Generic;
 using UnityEngine;
 using Dreamteck.Splines;
-using System.Collections;
 using DG.Tweening;
-using Dreamteck.Splines.Primitives;
 public class ConveyorController : MonoBehaviour
 {
     public static ConveyorController Instance;
     [SerializeField] private SplineComputer spline;
 
     [SerializeField] private Transform entryPoint;
-    [SerializeField] private float entrySpeed = 5f;
+    // [SerializeField] private float entrySpeed = 5f;
 
     [SerializeField] private float beltSpeed = 5f;
-    [SerializeField] private float slotSpacing = 0.15f;
+    // [SerializeField] private float slotSpacing = 0.15f;
     [SerializeField] private float YoffSet = 0.15f;
     [SerializeField] private double startSplinePercent = 0.0;
     private Dictionary<Card, double> cardDistances = new Dictionary<Card, double>();

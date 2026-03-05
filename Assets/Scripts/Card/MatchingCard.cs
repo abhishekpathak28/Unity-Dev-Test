@@ -7,7 +7,7 @@ public class MatchingCard : MonoBehaviour
     // [SerializeField] private ParticleSystem sparkle;
     private int capacity = 6;
     [SerializeField] private Transform[] landPos;
-    [SerializeField] private float YoffSet=0.02f;
+    // [SerializeField] private float YoffSet=0.02f;
     private int filled;
     private Vector3 startPos;
     private Vector3 startScale;
