@@ -9,13 +9,19 @@ public class PlayerProgressData
     public int totalCoins;
     public int currentLevel;
     public int totalLevels;
-
-    public PlayerProgressData(string name,int TotalCoins,int CurrentLevel,int totalLevel)
+    
+    public int currentLives;
+    public string nextLifeTime;
+    public PlayerProgressData() { }
+    public PlayerProgressData(string name,int TotalCoins,int CurrentLevel,int totalLevel,int Lives, string NextLifeTime)
     {
         playerName = name;
         totalCoins = TotalCoins;
         currentLevel = CurrentLevel;
         totalLevels = totalLevel;
+
+        currentLives = Lives;
+        nextLifeTime = NextLifeTime;
     }
 }
 

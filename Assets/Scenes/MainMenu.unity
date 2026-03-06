@@ -5629,13 +5629,14 @@ GameObject:
   - component: {fileID: 1247757232}
   - component: {fileID: 1247757231}
   - component: {fileID: 1247757230}
+  - component: {fileID: 1247757234}
   m_Layer: 5
   m_Name: LoadingCanvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1247757230
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5719,6 +5720,26 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &1247757234
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1247757229}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a92339f2922f9c4b8d1248dbd267fe2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  loadingText: {fileID: 1430450192}
+  logoRect: {fileID: 1643923878}
+  backgroundRect: {fileID: 1618299525}
+  bgPattern: {fileID: 0}
+  bgStartScale: 1.3
+  bgShrinkDuration: 5
+  backgroundScrollSpeed: 0.05
+  minimumLoadingTime: 2
 --- !u!1 &1277375431
 GameObject:
   m_ObjectHideFlags: 0
@@ -6535,7 +6556,7 @@ GameObject:
   - component: {fileID: 1414934077}
   - component: {fileID: 1414934076}
   m_Layer: 5
-  m_Name: ValueText
+  m_Name: TimerText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -8546,6 +8567,7 @@ GameObject:
   - component: {fileID: 1641512736}
   - component: {fileID: 1641512735}
   - component: {fileID: 1641512739}
+  - component: {fileID: 1641512740}
   m_Layer: 5
   m_Name: UICanvas
   m_TagString: Untagged
@@ -8657,6 +8679,24 @@ MonoBehaviour:
   settingsPanel: {fileID: 514067156}
   animationDuration: 0.4
   dropOffset: 1500
+--- !u!114 &1641512740
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1641512734}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc121b488d405714d8f4713380608865, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  livesText: {fileID: 701714970}
+  timerText: {fileID: 1414934076}
+  maxLives: 5
+  regainTimer: 20
+  afkPenaltyMinutes: 5
+  gameplaySceneIndex: 1
 --- !u!1 &1643923877
 GameObject:
   m_ObjectHideFlags: 0

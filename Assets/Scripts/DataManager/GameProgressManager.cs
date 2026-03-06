@@ -31,7 +31,7 @@ public class GameProgressManager : MonoBehaviour
          if(data == null)
         {
             Debug.Log("No existing save found. Creating default data...");
-            PlayerProgressData ppd = new ("Guest",0,1,50);
+            PlayerProgressData ppd = new ("Guest",0,1,50,5,"20");
             DataSaveLoadManager.playerProgressData = ppd;
             DataSaveLoadManager.SaveGame(ppd);
         
