@@ -46,9 +46,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   spline: {fileID: 6148347964691986968}
   entryPoint: {fileID: 6648884405173578595}
-  entrySpeed: 5
   beltSpeed: 5
-  slotSpacing: 0.5
   YoffSet: 2
   startSplinePercent: 0.44
 --- !u!1 &7733198446136172371

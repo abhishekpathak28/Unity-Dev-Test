@@ -13,10 +13,14 @@ public class InputManager : MonoBehaviour
     {
         mainCamera = Camera.main;
         {
+            if(fingerImage != null)
+            {
             fingerRect = fingerImage.GetComponent<RectTransform>();
             Color startColor = fingerImage.color;
             startColor.a = 0f;
             fingerImage.color = startColor;
+
+            }
         }
     }
 

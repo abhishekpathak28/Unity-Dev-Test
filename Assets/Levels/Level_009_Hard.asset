@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 628c44eba9617a0438bb5d0ea95fb04e, type: 3}
+  m_Name: Level_009_Hard
+  m_EditorClassIdentifier: 
+  levelNumber: 9
+  difficulty: 2
+  cratesFillToWin: 9
+  maxConveyorCards: 12
+  initialFilledCrates:
+  - holderColor: 3
+    cardColor: 0
+    mysteryHolder: 0
+    mysteryCardIndices: 
+    boardSpawnPointIndex: 0
+  - holderColor: 0
+    cardColor: 2
+    mysteryHolder: 1
+    mysteryCardIndices: 
+    boardSpawnPointIndex: 1
+  - holderColor: 2
+    cardColor: 1
+    mysteryHolder: 0
+    mysteryCardIndices: 
+    boardSpawnPointIndex: 2
+  - holderColor: 3
+    cardColor: 3
+    mysteryHolder: 1
+    mysteryCardIndices: 
+    boardSpawnPointIndex: 3
+  - holderColor: 0
+    cardColor: 3
+    mysteryHolder: 0
+    mysteryCardIndices: 
+    boardSpawnPointIndex: 4
+  - holderColor: 0
+    cardColor: 1
+    mysteryHolder: 0
+    mysteryCardIndices: 0500000001000000
+    boardSpawnPointIndex: 5
+  - holderColor: 0
+    cardColor: 0
+    mysteryHolder: 0
+    mysteryCardIndices: 
+    boardSpawnPointIndex: 6
+  initialEmptyCrates:
+  - crateSpawnPointIndex: 0
+    crateColor: 0
+  - crateSpawnPointIndex: 1
+    crateColor: 1
+  - crateSpawnPointIndex: 2
+    crateColor: 3
+  replacementHolders:
+  - holderColor: 0
+    cardColor: 0
+    mysteryHolder: 0
+    mysteryCardIndices: 
+  - holderColor: 2
+    cardColor: 1
+    mysteryHolder: 0
+    mysteryCardIndices: 0300000003000000
+  loopReplacementConfigurations: 0
+  crateColorSequence: 030000000000000000000000010000000200000001000000
+  randomCratesAfterSequence: 0

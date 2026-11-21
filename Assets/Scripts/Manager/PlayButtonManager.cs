@@ -1,27 +1,44 @@
+
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class PlayButtonManager : MonoBehaviour
 {
-   public void OnPlayButtonClick()
+    [Header("Scene References")]
+    [SerializeField] private string tutorialLevelScene;
+    [SerializeField] private string mainLevelScene;
+
+    public void OnPlayButtonClick()
     {
         if (!LivesManager.Instance.CanPlay())
         {
-            Debug.Log("Player Has No Lives Can not Play");
+            Debug.Log("Player has no lives. Cannot play.");
             return;
         }
-        var data = DataSaveLoadManager.playerProgressData ?? DataSaveLoadManager.LoadGame();
-        if(data == null)
+
+        var data = DataSaveLoadManager.playerProgressData
+                   ?? DataSaveLoadManager.LoadGame();
+
+        if (data == null)
         {
-            Debug.LogError("No Saved data availabe in PlayButton Manager");
+            Debug.LogError("No saved data available in PlayButtonManager!");
             return;
         }
+
         int currentLevel = data.currentLevel;
-        int sceneNumber = ((currentLevel - 1) / 5) +1;
-        string sceneToLoad = "Scene "+sceneNumber;
-        Debug.Log(" Player is on Level " + currentLevel + ". Loading Scene" + sceneToLoad);
-        SceneManager.LoadScene(sceneToLoad);
 
+        string sceneToLoad;
 
-    }    
+        if (currentLevel >= 1 && currentLevel <= 10)
+        {
+            sceneToLoad = tutorialLevelScene;
+        }
+        else
+        {
+            sceneToLoad = mainLevelScene;
+        }
+
+        Debug.Log($"Player is on Level {currentLevel}. Loading {sceneToLoad}");
+
+        LoadingPanel.Instance.Load(sceneToLoad);
+    }
 }

@@ -11,7 +11,7 @@ public class LoadingScreenAnimation : MonoBehaviour
 
     [Header("Background Panel")]
     [SerializeField] private RectTransform backgroundRect;
-    [SerializeField] private RawImage bgPattern;
+    // [SerializeField] private RawImage bgPattern;
     [Header("Animation Settings")]
     [SerializeField] private float bgStartScale = 1.3f;
     [SerializeField] private float bgShrinkDuration = 5.0f;
@@ -20,11 +20,6 @@ public class LoadingScreenAnimation : MonoBehaviour
     void Start()
     {
         AnimateUI();
-    }
-
-    void Update()
-    {
-        
     }
     void AnimateUI()
     {

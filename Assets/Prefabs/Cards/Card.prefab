@@ -129,10 +129,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   cardMeshRenderer: {fileID: 1859631155343791139}
-  follower: {fileID: 0}
+  mysteryMaterial: {fileID: 2100000, guid: af860aff0f9305b449a06304f209c7f7, type: 2}
   OnBelt: 1
-  splinePercent: 0
-  splineDistance: 0
 --- !u!65 &8328759927777747020
 BoxCollider:
   m_ObjectHideFlags: 0

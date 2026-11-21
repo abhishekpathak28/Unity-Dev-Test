@@ -5630,13 +5630,14 @@ GameObject:
   - component: {fileID: 1247757231}
   - component: {fileID: 1247757230}
   - component: {fileID: 1247757234}
+  - component: {fileID: 1247757235}
   m_Layer: 5
   m_Name: LoadingCanvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1247757230
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5735,11 +5736,23 @@ MonoBehaviour:
   loadingText: {fileID: 1430450192}
   logoRect: {fileID: 1643923878}
   backgroundRect: {fileID: 1618299525}
-  bgPattern: {fileID: 0}
   bgStartScale: 1.3
   bgShrinkDuration: 5
   backgroundScrollSpeed: 0.05
   minimumLoadingTime: 2
+--- !u!114 &1247757235
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1247757229}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70b88c5700ad3774c83ac9c9ade8eab5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  loadingPanel: {fileID: 1618299524}
 --- !u!1 &1277375431
 GameObject:
   m_ObjectHideFlags: 0
@@ -6284,17 +6297,14 @@ MonoBehaviour:
   tabs:
   - tabButton: {fileID: 1710927838}
     iconRect: {fileID: 534743353}
-    textAlpha: {fileID: 0}
     bgPanel: {fileID: 1710927836}
     associatedPanel: {fileID: 0}
   - tabButton: {fileID: 618399772}
     iconRect: {fileID: 1562515844}
-    textAlpha: {fileID: 0}
     bgPanel: {fileID: 618399770}
     associatedPanel: {fileID: 0}
   - tabButton: {fileID: 872617267}
     iconRect: {fileID: 1311440641}
-    textAlpha: {fileID: 0}
     bgPanel: {fileID: 872617265}
     associatedPanel: {fileID: 0}
   animDuration: 0.3
@@ -6322,7 +6332,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1351135781
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7627,6 +7637,7 @@ GameObject:
   - component: {fileID: 1518519913}
   - component: {fileID: 1518519916}
   - component: {fileID: 1518519917}
+  - component: {fileID: 1518519918}
   m_Layer: 5
   m_Name: PlayButton
   m_TagString: Untagged
@@ -7697,7 +7708,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1518519914}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1518519918}
+        m_TargetAssemblyTypeName: PlayButtonManager, Assembly-CSharp
+        m_MethodName: OnPlayButtonClick
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1518519914
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7766,6 +7789,20 @@ MonoBehaviour:
   playText: {fileID: 1380064654}
   idleScaleMultiplier: 1.05
   idleDuration: 0.4
+--- !u!114 &1518519918
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1518519911}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 648d24f0e94fd314e8bc43fc3cb86250, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  tutorialLevelScene: TutorialLevels
+  mainLevelScene: MainLevel
 --- !u!1 &1518689173
 GameObject:
   m_ObjectHideFlags: 0
@@ -8494,7 +8531,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1618299525
 RectTransform:
   m_ObjectHideFlags: 0
@@ -8653,8 +8690,8 @@ RectTransform:
   - {fileID: 1428945042}
   - {fileID: 1518519912}
   - {fileID: 1336855329}
-  - {fileID: 102861650}
   - {fileID: 1067878675}
+  - {fileID: 102861650}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}

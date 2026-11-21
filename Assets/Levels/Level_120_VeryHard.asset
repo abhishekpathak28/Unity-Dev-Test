@@ -1,0 +1,135 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 628c44eba9617a0438bb5d0ea95fb04e, type: 3}
+  m_Name: Level_120_VeryHard
+  m_EditorClassIdentifier: 
+  levelNumber: 120
+  difficulty: 3
+  cratesFillToWin: 23
+  maxConveyorCards: 10
+  initialFilledCrates:
+  - holderColor: 2
+    cardColor: 1
+    mysteryHolder: 0
+    mysteryCardIndices: 
+    boardSpawnPointIndex: 0
+  - holderColor: 1
+    cardColor: 2
+    mysteryHolder: 1
+    mysteryCardIndices: 
+    boardSpawnPointIndex: 1
+  - holderColor: 4
+    cardColor: 1
+    mysteryHolder: 0
+    mysteryCardIndices: 
+    boardSpawnPointIndex: 2
+  - holderColor: 3
+    cardColor: 0
+    mysteryHolder: 1
+    mysteryCardIndices: 
+    boardSpawnPointIndex: 3
+  - holderColor: 4
+    cardColor: 2
+    mysteryHolder: 0
+    mysteryCardIndices: 
+    boardSpawnPointIndex: 4
+  - holderColor: 5
+    cardColor: 6
+    mysteryHolder: 1
+    mysteryCardIndices: 
+    boardSpawnPointIndex: 5
+  - holderColor: 3
+    cardColor: 7
+    mysteryHolder: 0
+    mysteryCardIndices: 
+    boardSpawnPointIndex: 6
+  - holderColor: 4
+    cardColor: 0
+    mysteryHolder: 1
+    mysteryCardIndices: 
+    boardSpawnPointIndex: 7
+  - holderColor: 4
+    cardColor: 6
+    mysteryHolder: 0
+    mysteryCardIndices: 
+    boardSpawnPointIndex: 8
+  - holderColor: 3
+    cardColor: 4
+    mysteryHolder: 1
+    mysteryCardIndices: 
+    boardSpawnPointIndex: 9
+  - holderColor: 1
+    cardColor: 6
+    mysteryHolder: 0
+    mysteryCardIndices: 
+    boardSpawnPointIndex: 10
+  initialEmptyCrates:
+  - crateSpawnPointIndex: 0
+    crateColor: 6
+  - crateSpawnPointIndex: 1
+    crateColor: 3
+  - crateSpawnPointIndex: 2
+    crateColor: 3
+  - crateSpawnPointIndex: 3
+    crateColor: 7
+  replacementHolders:
+  - holderColor: 4
+    cardColor: 7
+    mysteryHolder: 1
+    mysteryCardIndices: 
+  - holderColor: 2
+    cardColor: 3
+    mysteryHolder: 0
+    mysteryCardIndices: 
+  - holderColor: 1
+    cardColor: 0
+    mysteryHolder: 1
+    mysteryCardIndices: 
+  - holderColor: 2
+    cardColor: 5
+    mysteryHolder: 0
+    mysteryCardIndices: 0400000003000000
+  - holderColor: 5
+    cardColor: 6
+    mysteryHolder: 1
+    mysteryCardIndices: 
+  - holderColor: 5
+    cardColor: 3
+    mysteryHolder: 0
+    mysteryCardIndices: 
+  - holderColor: 6
+    cardColor: 5
+    mysteryHolder: 1
+    mysteryCardIndices: 
+  - holderColor: 7
+    cardColor: 1
+    mysteryHolder: 0
+    mysteryCardIndices: 
+  - holderColor: 3
+    cardColor: 0
+    mysteryHolder: 0
+    mysteryCardIndices: 
+  - holderColor: 6
+    cardColor: 2
+    mysteryHolder: 0
+    mysteryCardIndices: 
+  - holderColor: 4
+    cardColor: 0
+    mysteryHolder: 0
+    mysteryCardIndices: 
+  - holderColor: 6
+    cardColor: 3
+    mysteryHolder: 0
+    mysteryCardIndices: 
+  loopReplacementConfigurations: 0
+  crateColorSequence: 06000000000000000200000002000000070000000100000000000000030000000400000005000000060000000000000001000000000000000600000000000000050000000200000001000000
+  randomCratesAfterSequence: 0

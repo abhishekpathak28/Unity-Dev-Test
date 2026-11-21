@@ -1,0 +1,80 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 628c44eba9617a0438bb5d0ea95fb04e, type: 3}
+  m_Name: Level_014_Hard
+  m_EditorClassIdentifier: 
+  levelNumber: 14
+  difficulty: 2
+  cratesFillToWin: 10
+  maxConveyorCards: 12
+  initialFilledCrates:
+  - holderColor: 3
+    cardColor: 3
+    mysteryHolder: 0
+    mysteryCardIndices: 0400000002000000
+    boardSpawnPointIndex: 0
+  - holderColor: 1
+    cardColor: 0
+    mysteryHolder: 1
+    mysteryCardIndices: 
+    boardSpawnPointIndex: 1
+  - holderColor: 3
+    cardColor: 3
+    mysteryHolder: 0
+    mysteryCardIndices: 
+    boardSpawnPointIndex: 2
+  - holderColor: 0
+    cardColor: 0
+    mysteryHolder: 1
+    mysteryCardIndices: 
+    boardSpawnPointIndex: 3
+  - holderColor: 3
+    cardColor: 3
+    mysteryHolder: 0
+    mysteryCardIndices: 0000000001000000
+    boardSpawnPointIndex: 4
+  - holderColor: 2
+    cardColor: 0
+    mysteryHolder: 1
+    mysteryCardIndices: 
+    boardSpawnPointIndex: 5
+  - holderColor: 2
+    cardColor: 0
+    mysteryHolder: 0
+    mysteryCardIndices: 
+    boardSpawnPointIndex: 6
+  - holderColor: 1
+    cardColor: 1
+    mysteryHolder: 0
+    mysteryCardIndices: 
+    boardSpawnPointIndex: 7
+  initialEmptyCrates:
+  - crateSpawnPointIndex: 0
+    crateColor: 0
+  - crateSpawnPointIndex: 1
+    crateColor: 1
+  - crateSpawnPointIndex: 2
+    crateColor: 0
+  - crateSpawnPointIndex: 3
+    crateColor: 3
+  replacementHolders:
+  - holderColor: 1
+    cardColor: 2
+    mysteryHolder: 0
+    mysteryCardIndices: 0400000001000000
+  - holderColor: 2
+    cardColor: 1
+    mysteryHolder: 0
+    mysteryCardIndices: 0500000005000000
+  loopReplacementConfigurations: 0
+  crateColorSequence: 030000000000000000000000020000000300000001000000
+  randomCratesAfterSequence: 0

@@ -10,7 +10,7 @@ public class BottomTab
     [Header("UI References")]
     public Button tabButton;           
     public RectTransform iconRect;     
-    public CanvasGroup textAlpha;      
+    // public CanvasGroup textAlpha;      
     public Image bgPanel;
     [Header("Game Panel")]
     public GameObject associatedPanel;
@@ -57,7 +57,7 @@ public class FooterTabsManager : MonoBehaviour
             BottomTab tab = tabs[i];
 
             tab.iconRect.DOKill();
-            if (tab.textAlpha != null) tab.textAlpha.DOKill();
+            // if (tab.textAlpha != null) tab.textAlpha.DOKill();
             if (tab.bgPanel != null) tab.bgPanel.DOKill();
 
             float targetY = isActive ? activeYOffset : inactiveYOffset;
@@ -67,11 +67,11 @@ public class FooterTabsManager : MonoBehaviour
             float targetScale = isActive ? activeScale : inactiveScale;
             tab.iconRect.DOScale(targetScale, duration).SetEase(Ease.OutBack);
 
-            if (tab.textAlpha != null)
-            {
-                float targetAlpha = isActive ? 1f : 0f;
-                tab.textAlpha.DOFade(targetAlpha, duration);
-            }
+            // if (tab.textAlpha != null)
+            // {
+            //     float targetAlpha = isActive ? 1f : 0f;
+            //     tab.textAlpha.DOFade(targetAlpha, duration);
+            // }
 
             if (tab.bgPanel != null)
             {

@@ -171,7 +171,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5918215850281562355}
-  m_Mesh: {fileID: -5495902117074765545, guid: edc0b40ae7c3f334c8f29a56868a9345, type: 3}
+  m_Mesh: {fileID: 4493585093827132993, guid: 3d8147068c47032459f6ed2564335418, type: 3}
 --- !u!23 &7605225238651385336
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -196,6 +196,7 @@ MeshRenderer:
   m_RendererPriority: 0
   m_Materials:
   - {fileID: 2100000, guid: 16ee75ce491efb24c94c09f5a4692752, type: 2}
+  - {fileID: 2100000, guid: 51cee9647d7974540a01fd8c7af64dce, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -241,6 +242,15 @@ MonoBehaviour:
   blueMat: {fileID: 2100000, guid: 30190c569134f3d4893b770bc7d85acf, type: 2}
   greenMat: {fileID: 2100000, guid: d04fed1d840560447a8420322fe38efb, type: 2}
   yellowMat: {fileID: 2100000, guid: b10472eb91ec27c4abd13aacf1c02676, type: 2}
+  redHolderMat: {fileID: 2100000, guid: 73fceada90b5cb943a4aae6f2d79793b, type: 2}
+  insideRedHolderMat: {fileID: 2100000, guid: 73fceada90b5cb943a4aae6f2d79793b, type: 2}
+  blueHolderMat: {fileID: 2100000, guid: 30190c569134f3d4893b770bc7d85acf, type: 2}
+  insideBlueHolderMat: {fileID: 2100000, guid: 4280d495e2871154fb9c8509db0a944c, type: 2}
+  greenHolderMat: {fileID: 2100000, guid: d04fed1d840560447a8420322fe38efb, type: 2}
+  insideGreenHolderMat: {fileID: 2100000, guid: d04fed1d840560447a8420322fe38efb, type: 2}
+  yellowHolderMat: {fileID: 2100000, guid: b10472eb91ec27c4abd13aacf1c02676, type: 2}
+  insideYellowHolderMat: {fileID: 2100000, guid: b10472eb91ec27c4abd13aacf1c02676, type: 2}
+  mysteryHolderMat: {fileID: 2100000, guid: 2a81ccc5c9d2e484fa0be7228f152d02, type: 2}
   holderMeshRenderer: {fileID: 7605225238651385336}
   spawnIndex: 0
 --- !u!1 &8207305465095726925

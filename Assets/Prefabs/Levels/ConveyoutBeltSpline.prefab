@@ -46,11 +46,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   spline: {fileID: 4306642378141592138}
   entryPoint: {fileID: 6097614372277483333}
-  entrySpeed: 5
   beltSpeed: 5
-  slotSpacing: 0.5
   YoffSet: 2
   startSplinePercent: 0.44
+  maxCards: 12
+  capacityText: {fileID: 0}
 --- !u!1 &4443300308270715070
 GameObject:
   m_ObjectHideFlags: 0

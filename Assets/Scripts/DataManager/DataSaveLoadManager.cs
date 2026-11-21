@@ -17,7 +17,7 @@ public static class DataSaveLoadManager
     }
     public static PlayerProgressData LoadGame()
     {
-        // Debug.Log(path);
+         Debug.Log(path);
         if (File.Exists(path))
         {
             string json = File.ReadAllText(path);
