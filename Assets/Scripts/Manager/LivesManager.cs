@@ -1,163 +1,173 @@
 using System;
-using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.SceneManagement;
+using TMPro;
 
 public class LivesManager : MonoBehaviour
 {
-    public static LivesManager Instance;
-    [SerializeField] private TextMeshProUGUI livesText;
-    [SerializeField] private TextMeshProUGUI timerText;
-    [Header("Settings")]
-    public int maxLives = 5;
-    public int regainTimer=20;
-    public int afkPenaltyMinutes = 5;
-    public int gameplaySceneIndex = 1;
+    public static LivesManager Instance { get; private set; }
 
-    int currentLives;
-    DateTime nextLifeTime;
-    DateTime pauseStartTimer;
-    void Awake()
+    [Header("Settings")]
+    [SerializeField] private int maxLives = 5;
+    [SerializeField] private int regenMinutes = 20;
+
+    [Header("Data")]
+    [SerializeField] private PlayerProgressDataObject playerData;
+
+    [Header("Optional UI (Main Menu / HUD)")]
+    [SerializeField] private TMP_Text livesText;
+    [SerializeField] private TMP_Text timerText;
+
+    private int currentLives;
+    public int CurrentLives => currentLives;
+
+    private void Awake()
     {
-        if (Instance == null)
-        {
-            Instance = this;
-        }
-        else
+        if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
-        }
-    }
-    void Start()
-    {
-        LoadLives();
-    }
-
-    void Update()
-    {
-        if (currentLives < maxLives)
-        {
-            TimeSpan timeRemaining = nextLifeTime -DateTime.Now;
-            if(timeRemaining.TotalSeconds <= 0)
-            {
-                currentLives ++;
-                if(currentLives < maxLives)
-                {
-                    nextLifeTime = nextLifeTime.AddMinutes(regainTimer);
-
-
-                }
-                SaveLivesData();
-                UpdateUI();
-            }
-            else
-            {
-                timerText.text = string.Format("{0:D2}:{1:D2}", timeRemaining.Minutes, timeRemaining.Seconds);
-            }
-        }
-    }
-    public void LoadLives()
-    {
-        var data = DataSaveLoadManager.playerProgressData ?? DataSaveLoadManager.LoadGame();
-        if(data == null)
-        {
-            Debug.Log("Data is null in Lives Manager");
             return;
         }
-        currentLives = data.currentLives;
-        if (string.IsNullOrEmpty(data.nextLifeTime))
-        {
-            currentLives=maxLives;
-            SaveLivesData();
-        }
-        else
-        {
-            nextLifeTime = DateTime.Parse(data.nextLifeTime);
-            if (currentLives < maxLives)
-            {
-                TimeSpan timePassed = DateTime.Now - nextLifeTime;
-                if (timePassed.TotalSeconds >= 0)
-                {
-                    int lifeToAdd = 1+ (int)(timePassed.TotalMinutes/regainTimer);
-                    currentLives += lifeToAdd;
-                    if(currentLives > maxLives)
-                    {
-                        currentLives = maxLives;
-                    }
-                    else
-                    {
-                        nextLifeTime = nextLifeTime.AddMinutes(lifeToAdd * regainTimer);
-                    }
-                    SaveLivesData();
-                    // UpdateUI();
-                }
-                // else
-                // {
-                //     double remainingTime = timePassed.TotalMinutes % regainTimer;
-                //     nextLifeTime = DateTime.Now.AddMinutes(regainTimer - remainingTime);
-                // }
-            }
-        }
-        UpdateUI();
-    }
-    public void SaveLivesData()
-    {
-        var data = DataSaveLoadManager.playerProgressData;
-        if(data !=null)
-        {
-            data.currentLives = currentLives;
-            data.nextLifeTime = (currentLives < maxLives)?nextLifeTime.ToString():"";
-            DataSaveLoadManager.SaveGame(data);
-        }
-        UpdateUI();
-    }
-    public void UpdateUI()
-    {
-        if(livesText !=null ) livesText.text = currentLives.ToString();
-        if(currentLives >=maxLives && timerText != null)
-        {
-            timerText.text = "MAX";
-        }
 
+        Instance = this;
     }
-    public void DeductLives()
+
+    private void Start()
     {
-        if(currentLives > 0)
-        {
-            currentLives --;
-            if(currentLives == maxLives - 1)
-            {
-                nextLifeTime = DateTime.Now.AddMinutes(regainTimer);
-            }
-            SaveLivesData();
-        }
+        SyncFromSave();
+    }
+
+    private void Update()
+    {
+        UpdateRegenTimer();
     }
     public bool CanPlay()
     {
+        PlayerProgressData data = DataSaveLoadManager.GetData();
+        currentLives = Mathf.Clamp(data.currentLives, 0, maxLives);
         return currentLives > 0;
     }
-    void OnApplicationPause(bool IsPaused)
+    public void SyncFromSave()
     {
-        if (IsPaused)
+        PlayerProgressData data = DataSaveLoadManager.GetData();
+
+        if (playerData != null)
+            playerData.playerProgressData = data;
+
+        currentLives = Mathf.Clamp(data.currentLives, 0, maxLives);
+        ProcessOfflineRegen(data);
+        UpdateLivesUI();
+    }
+
+    public void DeductLives()
+    {
+        PlayerProgressData data = DataSaveLoadManager.GetData();
+
+        if (data.currentLives <= 0) return;
+
+        data.currentLives = Mathf.Max(0, data.currentLives - 1);
+        currentLives = data.currentLives;
+
+        if (data.currentLives < maxLives && string.IsNullOrEmpty(data.nextLifeTime))
         {
-            pauseStartTimer = DateTime.Now;
-            SaveLivesData();
+            data.nextLifeTime = DateTime.Now.AddMinutes(regenMinutes).ToString("o");
         }
-        else
+
+        if (playerData != null)
+            playerData.playerProgressData = data;
+
+        DataSaveLoadManager.SaveGame(data);
+        UpdateLivesUI();
+    }
+
+    private void ProcessOfflineRegen(PlayerProgressData data)
+    {
+        if (data.currentLives >= maxLives)
         {
-            TimeSpan timeAway = DateTime.Now - pauseStartTimer;
-            int currentScene = SceneManager.GetActiveScene().buildIndex;
-            if (currentScene == gameplaySceneIndex && timeAway.TotalMinutes >= afkPenaltyMinutes)
+            if (!string.IsNullOrEmpty(data.nextLifeTime))
             {
-                Debug.Log("Player minimized the game for too long. Penalty applied!");
-                DeductLives();
-                SceneManager.LoadScene(0);
+                data.nextLifeTime = "";
+                DataSaveLoadManager.SaveGame(data);
             }
-            else
-            {
-                LoadLives();
-            }
+            return;
         }
+
+        if (string.IsNullOrEmpty(data.nextLifeTime))
+        {
+            data.nextLifeTime = DateTime.Now.AddMinutes(regenMinutes).ToString("o");
+            DataSaveLoadManager.SaveGame(data);
+            return;
+        }
+
+        if (!DateTime.TryParse(data.nextLifeTime, out DateTime nextLife))
+            return;
+
+        bool changed = false;
+
+        while (data.currentLives < maxLives && DateTime.Now >= nextLife)
+        {
+            data.currentLives++;
+            nextLife = nextLife.AddMinutes(regenMinutes);
+            changed = true;
+        }
+
+        if (data.currentLives >= maxLives)
+        {
+            data.currentLives = maxLives;
+            data.nextLifeTime = "";
+            changed = true;
+        }
+        else if (changed)
+        {
+            data.nextLifeTime = nextLife.ToString("o");
+        }
+
+        if (changed)
+        {
+            currentLives = data.currentLives;
+            if (playerData != null)
+                playerData.playerProgressData = data;
+
+            DataSaveLoadManager.SaveGame(data);
+        }
+    }
+
+    private void UpdateRegenTimer()
+    {
+        PlayerProgressData data = DataSaveLoadManager.GetData();
+
+        if (data.currentLives >= maxLives)
+        {
+            if (timerText != null) timerText.text = "FULL";
+            return;
+        }
+
+        if (string.IsNullOrEmpty(data.nextLifeTime))
+            return;
+
+        if (!DateTime.TryParse(data.nextLifeTime, out DateTime nextLife))
+            return;
+
+        TimeSpan remaining = nextLife - DateTime.Now;
+
+        if (remaining.TotalSeconds <= 0)
+        {
+            ProcessOfflineRegen(data);
+            UpdateLivesUI();
+            return;
+        }
+
+        if (timerText != null)
+        {
+            timerText.text = $"{remaining.Minutes:00}:{remaining.Seconds:00}";
+        }
+    }
+
+    private void UpdateLivesUI()
+    {
+        if (livesText != null)
+            livesText.text = currentLives.ToString();
+
+        if (timerText != null && currentLives >= maxLives)
+            timerText.text = "FULL";
     }
 }

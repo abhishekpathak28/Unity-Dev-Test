@@ -147,6 +147,7 @@ GameObject:
   - component: {fileID: 9001357393105709518}
   - component: {fileID: 1328936196478716966}
   - component: {fileID: 2701375908567745259}
+  - component: {fileID: 8617608812094178791}
   m_Layer: 5
   m_Name: LooseUiPanel
   m_TagString: Untagged
@@ -212,6 +213,25 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &8617608812094178791
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 342778930572520634}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8f5617bf8b26ad4eb8e3d909d76820b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  backdropGroup: {fileID: 0}
+  popupCard: {fileID: 0}
+  popupDuration: 0.35
+  redHearts: []
+  delayBeforeHeartBreak: 0.25
+  shakeDuration: 0.3
+  shrinkDuration: 0.35
 --- !u!1 &499483791507558620
 GameObject:
   m_ObjectHideFlags: 0

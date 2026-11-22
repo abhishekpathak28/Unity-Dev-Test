@@ -6,12 +6,11 @@ using System;
 public class PlayerProgressData
 {
     public string playerName;
-    public int totalCoins;
-    public int currentLevel;
     public int totalLevels;
-    
-    public int currentLives;
-    public string nextLifeTime;
+    public int currentLevel = 1;
+    public int totalCoins = 0;
+    public int currentLives = 5;
+    public string nextLifeTime = "";
     public PlayerProgressData() { }
     public PlayerProgressData(string name,int TotalCoins,int CurrentLevel,int totalLevel,int Lives, string NextLifeTime)
     {

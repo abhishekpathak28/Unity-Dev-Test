@@ -1,6 +1,9 @@
+using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using TMPro;
+using DG.Tweening;
 
 public class LevelResultManager : MonoBehaviour
 {
@@ -9,6 +12,16 @@ public class LevelResultManager : MonoBehaviour
     [Header("Result UI")]
     [SerializeField] private GameObject winPanel;
     [SerializeField] private GameObject losePanel;
+    [SerializeField] private LosePanelUI losePanelUI;
+
+    [Header("Coins")]
+    [SerializeField] private int coinsPerWin = 10;
+    [SerializeField] private TMP_Text totalCoinsText;
+    [SerializeField] private TMP_Text winRewardCoinsText;
+    [SerializeField] private PlayerProgressDataObject playerData;
+
+    [Header("Mystery Unlock Progress")]
+   // [SerializeField] private MysteryUnlockProgressUI mysteryUnlockUI;
 
     [Header("Level Transition")]
     [SerializeField] private GameObject loadingScreen;
@@ -33,11 +46,23 @@ public class LevelResultManager : MonoBehaviour
         if (loadingScreen != null) loadingScreen.SetActive(false);
     }
 
+    private void Start()
+    {
+        RefreshCoinUIInstant();
+    }
+
     public void ShowWin()
     {
         if (resultShown) return;
         resultShown = true;
+
         if (winPanel != null) winPanel.SetActive(true);
+
+        AwardWinCoins();
+
+      //  if (mysteryUnlockUI != null && LevelManager.Instance != null && LevelManager.Instance.CurrentLevel != null)
+      //      mysteryUnlockUI.ShowProgress(LevelManager.Instance.CurrentLevel.levelNumber);
+
         Debug.Log("LEVEL WON!");
     }
 
@@ -45,8 +70,72 @@ public class LevelResultManager : MonoBehaviour
     {
         if (resultShown) return;
         resultShown = true;
-        if (losePanel != null) losePanel.SetActive(true);
+
+        PlayerProgressData data = DataSaveLoadManager.GetData();
+        int livesBefore = data.currentLives;
+
+        if (LivesManager.Instance != null)
+        {
+            LivesManager.Instance.DeductLives();
+        }
+        else if (data.currentLives > 0)
+        {
+            data.currentLives--;
+            if (data.currentLives < 5 && string.IsNullOrEmpty(data.nextLifeTime))
+                data.nextLifeTime = DateTime.Now.AddMinutes(20).ToString("o");
+
+            if (playerData != null)
+                playerData.playerProgressData = data;
+
+            DataSaveLoadManager.SaveGame(data);
+        }
+
+        int livesAfter = data.currentLives;
+
+        if (losePanelUI != null)
+            losePanelUI.PlayLoseAnimation(livesBefore, livesAfter);
+        else if (losePanel != null)
+            losePanel.SetActive(true);
+
         Debug.Log("LEVEL LOST!");
+    }
+
+    private void AwardWinCoins()
+    {
+        PlayerProgressData data = DataSaveLoadManager.GetData();
+
+        int oldCoins = data.totalCoins;
+        int newCoins = oldCoins + coinsPerWin;
+        data.totalCoins = newCoins;
+
+        if (playerData != null)
+            playerData.playerProgressData = data;
+
+        DataSaveLoadManager.SaveGame(data);
+
+        if (winRewardCoinsText != null)
+            winRewardCoinsText.text = coinsPerWin.ToString();
+
+        if (totalCoinsText != null)
+        {
+            int displayedCoins = oldCoins;
+            DOTween.To(() => displayedCoins, x =>
+            {
+                displayedCoins = x;
+                totalCoinsText.text = displayedCoins.ToString("N0");
+            }, newCoins, 0.6f).SetEase(Ease.OutQuad);
+        }
+    }
+
+    private void RefreshCoinUIInstant()
+    {
+        PlayerProgressData data = DataSaveLoadManager.GetData();
+
+        if (playerData != null)
+            playerData.playerProgressData = data;
+
+        if (totalCoinsText != null)
+            totalCoinsText.text = data.totalCoins.ToString("N0");
     }
 
     public void NextLevel()
@@ -83,7 +172,7 @@ public class LevelResultManager : MonoBehaviour
             StartCoroutine(LoadLevelWithScreen(() => LevelManager.Instance.ReloadCurrentLevel()));
     }
 
-    private IEnumerator LoadLevelWithScreen(System.Action loadAction)
+    private IEnumerator LoadLevelWithScreen(Action loadAction)
     {
         isLoading = true;
 
