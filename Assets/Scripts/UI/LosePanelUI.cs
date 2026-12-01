@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using DG.Tweening;
+using UnityEngine.SceneManagement;
 
 public class LosePanelUI : MonoBehaviour
 {
@@ -17,12 +18,25 @@ public class LosePanelUI : MonoBehaviour
     [SerializeField] private float shakeDuration = 0.3f;
     [SerializeField] private float shrinkDuration = 0.35f;
 
+    [Header("Buttons")]
+    [SerializeField] private GameObject tryAgainButton;
+    [SerializeField] private GameObject refillButton;
+    [SerializeField] private GameObject mainMenuButton; // Placeholder for Rewarded Ad later
+
+    [Header("Refill Settings")]
+    [SerializeField] private int refillCost = 1000;
+
     private Sequence currentSequence;
 
     public void PlayLoseAnimation(int livesBeforeLoss, int livesAfterLoss)
     {
         gameObject.SetActive(true);
         currentSequence?.Kill();
+
+        bool hasLivesLeft = livesAfterLoss > 0;
+        if (tryAgainButton != null) tryAgainButton.SetActive(hasLivesLeft);
+        if (refillButton != null) refillButton.SetActive(!hasLivesLeft);
+        if (mainMenuButton != null) mainMenuButton.SetActive(!hasLivesLeft);
 
         // 1. Set hearts to their state BEFORE losing the life
         for (int i = 0; i < redHearts.Length; i++)
@@ -88,9 +102,55 @@ public class LosePanelUI : MonoBehaviour
             }
         }
     }
-
+    public void OnRefillButtonClicked()
+    {
+        bool success = false;
+        if (LivesManager.Instance!=null){
+            success = LivesManager.Instance.TryRefillLives(refillCost);
+        }
+        else
+        {
+            PlayerProgressData data = DataSaveLoadManager.GetData();
+            if(data.totalCoins >= refillCost)
+            {
+                data.totalCoins -= refillCost;
+                data.currentLives = 5;
+                data.nextLifeTime = "";
+                DataSaveLoadManager.SaveGame(data);
+                success = true;
+            }
+        }
+        if (!success)
+        {
+            Debug.Log("Not enough coins to refill lives!");
+            return;
+        }
+        if (LevelResultManager.Instance != null)
+        {
+            LevelResultManager.Instance.RefreshCoinUIInstant();
+            LevelResultManager.Instance.RetryLevel();
+        }
+    }
+    public void OnMainMenuButtonClicked()
+    {
+        // Placeholder: replace with Rewarded Ad later
+        OnCloseButtonClicked();
+    }
     private void OnDisable()
     {
         currentSequence?.Kill();
     }
+    public void OnCloseButtonClicked()
+    {
+        if(LoadingPanel.Instance != null)
+        {
+            Debug.Log("Loading thorough Loading screen");
+            LoadingPanel.Instance.Load("MainMenu");
+        }
+        else
+        {
+            SceneManager.LoadScene("MainMenu");
+        }
+    }
+
 }

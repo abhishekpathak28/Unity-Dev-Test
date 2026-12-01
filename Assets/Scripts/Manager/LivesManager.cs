@@ -7,7 +7,7 @@ public class LivesManager : MonoBehaviour
     public static LivesManager Instance { get; private set; }
 
     [Header("Settings")]
-    [SerializeField] private int maxLives = 5;
+    private int maxLives = 5;
     [SerializeField] private int regenMinutes = 20;
 
     [Header("Data")]
@@ -29,6 +29,7 @@ public class LivesManager : MonoBehaviour
         }
 
         Instance = this;
+        SyncFromSave();
     }
 
     private void Start()
@@ -48,7 +49,7 @@ public class LivesManager : MonoBehaviour
     }
     public void SyncFromSave()
     {
-        PlayerProgressData data = DataSaveLoadManager.GetData();
+        PlayerProgressData data = DataSaveLoadManager.LoadGame() ?? DataSaveLoadManager.GetData();
 
         if (playerData != null)
             playerData.playerProgressData = data;
@@ -57,7 +58,25 @@ public class LivesManager : MonoBehaviour
         ProcessOfflineRegen(data);
         UpdateLivesUI();
     }
-
+    public bool TryRefillLives(int cost)
+    {
+        PlayerProgressData data = DataSaveLoadManager.GetData();
+        if(data.totalCoins < cost)
+        {
+            return false;
+        }
+        data.totalCoins -= cost;
+        data.currentLevel = maxLives;
+        data.nextLifeTime = "";
+        currentLives = maxLives;
+        if(playerData != null)
+        {
+            playerData.playerProgressData = data;
+        }
+        DataSaveLoadManager.SaveGame(data);
+        UpdateLivesUI();
+        return true;
+    }
     public void DeductLives()
     {
         PlayerProgressData data = DataSaveLoadManager.GetData();

@@ -14,7 +14,7 @@ public class LevelManager : MonoBehaviour
     public LevelData CurrentLevel { get; private set; }
     public int CurrentLevelIndex { get; private set; }
     public int CratesFilled { get; private set; }
-    public bool IsPlaying { get; private set; }
+    public bool IsPlaying { get;  set; }
     private int cratedSequenceIndex;
     private int replacementSequenceIndex;
     private const string ProgressKey = "CardColor_LastUnlockedLevel";
@@ -135,13 +135,18 @@ public class LevelManager : MonoBehaviour
             return;
 
         IsPlaying = false;
-        if (LevelResultManager.Instance != null)
-           LevelResultManager.Instance.ShowLose();
+
+        if (OutOfSpaceUI.Instance != null)
+            OutOfSpaceUI.Instance.OnConveyorFull();
+        else if (LevelResultManager.Instance != null)
+            LevelResultManager.Instance.ShowLose();
     }
     public void LoadNextLevel()
     {
         int nextNumber = CurrentLevel.levelNumber + 1;
         LoadLevelNumber(nextNumber);
+        if (OutOfSpaceUI.Instance != null)
+            OutOfSpaceUI.Instance.ResetForNewLevel();
     }
 
     public void ReloadCurrentLevel()

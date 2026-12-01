@@ -23,7 +23,7 @@ public class ConveyorController : MonoBehaviour
     private Dictionary<Card, double> cardDistances = new Dictionary<Card, double>();
     private float splineLength;
     private bool overflowReported;
-
+    private bool isPaused = false;
     public int CurrentCardCount => registeredCards.Count;
     public int MaxCards => maxCards;
     public bool IsFull => CurrentCardCount >= maxCards;
@@ -103,6 +103,7 @@ public class ConveyorController : MonoBehaviour
     }
     void Update()
     {
+        if (isPaused) return;
         if (spline == null || cardDistances.Count == 0 || splineLength <= 0) return;
             List<Card> activeCards = new List<Card>(cardDistances.Keys);
 
@@ -178,5 +179,16 @@ public class ConveyorController : MonoBehaviour
     {
         if (Instance == this)
             Instance = null;
+    }
+    public void SetPaused(bool paused)
+    {
+        isPaused = paused;
+    }
+
+    public void AddExtraSlots(int amount)
+    {
+        maxCards += amount;
+        overflowReported = false;
+        UpdateCapacityUI();
     }
 }

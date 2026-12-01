@@ -127,7 +127,7 @@ public class LevelResultManager : MonoBehaviour
         }
     }
 
-    private void RefreshCoinUIInstant()
+    public void RefreshCoinUIInstant()
     {
         PlayerProgressData data = DataSaveLoadManager.GetData();
 
@@ -162,6 +162,8 @@ public class LevelResultManager : MonoBehaviour
 
     public void RetryLevel()
     {
+        if (DataSaveLoadManager.GetData().currentLives <= 0)
+            return;
         if (isLoading) return;
 
         resultShown = false;

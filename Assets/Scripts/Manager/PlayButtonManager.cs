@@ -7,11 +7,15 @@ public class PlayButtonManager : MonoBehaviour
     [SerializeField] private string tutorialLevelScene;
     [SerializeField] private string mainLevelScene;
 
+    [SerializeField] private NoLivesPanelUI noLivesPanelUI;
+
     public void OnPlayButtonClick()
     {
-        if (!LivesManager.Instance.CanPlay())
+        if (LivesManager.Instance != null && !LivesManager.Instance.CanPlay())
         {
             Debug.Log("Player has no lives. Cannot play.");
+            if (noLivesPanelUI != null)
+                noLivesPanelUI.Show();
             return;
         }
 
