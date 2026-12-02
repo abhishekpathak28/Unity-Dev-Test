@@ -6,7 +6,7 @@ using System;
 public class PlayerProgressData
 {
     public string playerName;
-    public int totalLevels;
+    public int totalLevels = 50;
     public int currentLevel = 1;
     public int totalCoins = 0;
     public int currentLives = 5;

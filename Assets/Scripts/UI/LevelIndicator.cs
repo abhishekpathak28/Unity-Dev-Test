@@ -42,6 +42,8 @@ public class LevelIndicator : MonoBehaviour
         if (nextLevel > maxLevel)
         {
             nextLevelText.gameObject.SetActive(false);
+            Debug.Log("Next Level is more than max" + nextLevel);
+
         }
         else
         {
