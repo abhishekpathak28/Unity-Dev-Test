@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -60,4 +61,19 @@ public class LoadingPanel : MonoBehaviour
         }
         HidePanel();
     }
+    public void LoadAction(Action action,float duration = 1f)
+    {
+        StartCoroutine(RunActionWithLoading(action, duration));
+    }
+    private IEnumerator RunActionWithLoading(Action action,float duration)
+    {
+        yield return new WaitForSecondsRealtime(0.15f);
+        action?.Invoke();
+        float remaining = Mathf.Max(0f, duration - 0.15f);
+        if (remaining > 0)
+            yield return new WaitForSecondsRealtime(remaining);
+
+        HidePanel();
+    }
+
 }

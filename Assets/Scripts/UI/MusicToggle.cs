@@ -4,7 +4,7 @@ using DG.Tweening;
 
 public class MusicToggle : MonoBehaviour
 {
- [SerializeField] private RectTransform handleImage;
+    [SerializeField] private RectTransform handleImage;
     [SerializeField] private Button musicButton;
     [SerializeField] private Vector2 offPosition;
     [SerializeField] private Vector2 onPosition;
@@ -12,6 +12,8 @@ public class MusicToggle : MonoBehaviour
     [SerializeField] private Ease easeType = Ease.OutBack;
 
     public bool isOn = true;
+
+    public const string MusicPrefKey = "MusicOn";
     void Start()
     {
         UpdateHandlePosition(false);
@@ -19,6 +21,11 @@ public class MusicToggle : MonoBehaviour
         {
             musicButton.onClick.AddListener(OnButtonClick);
         }
+    }
+    private void OnEnable()
+    {
+        isOn = PlayerPrefs.GetInt(MusicPrefKey, 1) == 1;
+        UpdateHandlePosition(false);
     }
     private void OnButtonClick()
     {
@@ -28,6 +35,11 @@ public class MusicToggle : MonoBehaviour
     {
         isOn =!isOn;
         UpdateHandlePosition(true);
+        PlayerPrefs.SetInt(MusicPrefKey, isOn ? 1 : 0);
+        PlayerPrefs.Save();
+
+        UpdateHandlePosition(true);
+        ApplyMusicState();
     }
 
     // Update is called once per frame
@@ -42,5 +54,11 @@ public class MusicToggle : MonoBehaviour
         {
            handleImage.anchoredPosition = targetPos;
         }
+    }
+    private void ApplyMusicState()
+    {
+        // Hook your AudioManager here later, e.g.:
+        // AudioManager.Instance?.SetMusicMute(!isOn);
+        Debug.Log($"Music is {(isOn ? "ON" : "OFF")}");
     }
 }

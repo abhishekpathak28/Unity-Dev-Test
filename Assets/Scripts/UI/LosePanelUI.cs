@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using DG.Tweening;
 using UnityEngine.SceneManagement;
+using System;
 
 public class LosePanelUI : MonoBehaviour
 {
@@ -28,7 +29,7 @@ public class LosePanelUI : MonoBehaviour
 
     private Sequence currentSequence;
 
-    public void PlayLoseAnimation(int livesBeforeLoss, int livesAfterLoss)
+    public void PlayLoseAnimation(int livesBeforeLoss, int livesAfterLoss,Action onComplete =null)
     {
         gameObject.SetActive(true);
         currentSequence?.Kill();
@@ -38,7 +39,7 @@ public class LosePanelUI : MonoBehaviour
         if (refillButton != null) refillButton.SetActive(!hasLivesLeft);
         if (mainMenuButton != null) mainMenuButton.SetActive(!hasLivesLeft);
 
-        // 1. Set hearts to their state BEFORE losing the life
+
         for (int i = 0; i < redHearts.Length; i++)
         {
             if (redHearts[i] == null) continue;
@@ -56,8 +57,8 @@ public class LosePanelUI : MonoBehaviour
             redHearts[i].color = c;
         }
 
-        // 2. Animate the Lose Panel appearing
-        currentSequence = DOTween.Sequence();
+
+        currentSequence = DOTween.Sequence().SetUpdate(true);
 
         if (backdropGroup != null)
         {
@@ -100,6 +101,11 @@ public class LosePanelUI : MonoBehaviour
                         darkHeartParent.DOPunchScale(Vector3.one * 0.15f, 0.2f, 1, 0.5f);
                 });
             }
+        }
+        if (onComplete != null)
+        {
+            currentSequence.AppendInterval(0.4f);
+            currentSequence.OnComplete(() => onComplete.Invoke());
         }
     }
     public void OnRefillButtonClicked()

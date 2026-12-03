@@ -10,6 +10,8 @@ public class SoundToggle : MonoBehaviour
     [SerializeField] private float duration = 0.25f;
     [SerializeField] private Ease easeType = Ease.OutBack;
 
+    public const string SoundPrefKey = "SoundOn";
+
     public bool isOn = true;
     void Start()
     {
@@ -23,10 +25,19 @@ public class SoundToggle : MonoBehaviour
     {
         ToggleState();
     }
+    private void OnEnable()
+    {
+        isOn = PlayerPrefs.GetInt(SoundPrefKey, 1) == 1;
+        UpdateHandlePosition(false);
+    }
     void ToggleState()
     {
         isOn =!isOn;
+        PlayerPrefs.SetInt(SoundPrefKey, isOn ? 1 : 0);
+        PlayerPrefs.Save();
+
         UpdateHandlePosition(true);
+        ApplySoundState();
     }
 
     // Update is called once per frame
@@ -41,5 +52,11 @@ public class SoundToggle : MonoBehaviour
         {
            handleImage.anchoredPosition = targetPos;
         }
+    }
+    private void ApplySoundState()
+    {
+        // Hook your AudioManager here later, e.g.:
+        // AudioManager.Instance?.SetSfxMute(!isOn);
+        Debug.Log($"Sound is {(isOn ? "ON" : "OFF")}");
     }
 }

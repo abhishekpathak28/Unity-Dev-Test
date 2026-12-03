@@ -66,7 +66,7 @@ public class LevelResultManager : MonoBehaviour
         Debug.Log("LEVEL WON!");
     }
 
-    public void ShowLose()
+    public void ShowLose(Action onAnimComplete = null)
     {
         if (resultShown) return;
         resultShown = true;
